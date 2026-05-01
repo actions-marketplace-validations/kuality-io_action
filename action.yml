@@ -1,0 +1,81 @@
+name: "Kuality — Website QA Testing"
+description: "Test any website for accessibility, performance, SEO & 30+ QA dimensions. Fail builds on quality regressions."
+author: "Kuality (BlackSight LLC)"
+
+branding:
+  icon: "check-circle"
+  color: "green"
+
+inputs:
+  api-key:
+    description: "Kuality API key (ku_... token or organization API token)"
+    required: true
+  url:
+    description: "URL to test"
+    required: true
+  types:
+    description: "Comma-separated test types (e.g. a11y,webvitals,seo,broken_links)"
+    required: false
+    default: "web"
+  fail-on:
+    description: "Fail the build if findings at this severity or above exist (high, medium, low, none)"
+    required: false
+    default: "high"
+  score-threshold:
+    description: "Minimum acceptable score (0-100). Build fails if any test scores below this."
+    required: false
+    default: "0"
+  max-high:
+    description: "Maximum allowed high-severity findings before failing"
+    required: false
+    default: ""
+  max-medium:
+    description: "Maximum allowed medium-severity findings before failing"
+    required: false
+    default: ""
+  timeout:
+    description: "Maximum seconds to wait for tests to complete"
+    required: false
+    default: "300"
+  kuality-url:
+    description: "Kuality API base URL (override for self-hosted or dev)"
+    required: false
+    default: "https://kuality.io"
+
+outputs:
+  status:
+    description: "Overall gate result: pass or fail"
+    value: ${{ steps.run.outputs.status }}
+  score:
+    description: "Overall quality score (0-100)"
+    value: ${{ steps.run.outputs.score }}
+  high:
+    description: "Total high-severity findings"
+    value: ${{ steps.run.outputs.high }}
+  medium:
+    description: "Total medium-severity findings"
+    value: ${{ steps.run.outputs.medium }}
+  low:
+    description: "Total low-severity findings"
+    value: ${{ steps.run.outputs.low }}
+  report-url:
+    description: "URL to the full report on kuality.io"
+    value: ${{ steps.run.outputs.report_url }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run Kuality tests
+      id: run
+      shell: bash
+      env:
+        KUALITY_API_KEY: ${{ inputs.api-key }}
+        KUALITY_URL: ${{ inputs.kuality-url }}
+        INPUT_URL: ${{ inputs.url }}
+        INPUT_TYPES: ${{ inputs.types }}
+        INPUT_FAIL_ON: ${{ inputs.fail-on }}
+        INPUT_SCORE_THRESHOLD: ${{ inputs.score-threshold }}
+        INPUT_MAX_HIGH: ${{ inputs.max-high }}
+        INPUT_MAX_MEDIUM: ${{ inputs.max-medium }}
+        INPUT_TIMEOUT: ${{ inputs.timeout }}
+      run: ${{ github.action_path }}/entrypoint.sh
