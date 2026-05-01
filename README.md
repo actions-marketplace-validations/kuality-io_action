@@ -105,5 +105,5 @@ jobs:
 ## Links
 
 - [kuality.io](https://kuality.io)
-- [Documentation](https://kuality.io/docs/ci-api)
-- [API Reference](https://kuality.io/docs/sdk)
+- [Documentation](https://kuality.io/documentation/ci-api)
+- [SDK & Dev Tools](https://kuality.io/documentation/sdk)
