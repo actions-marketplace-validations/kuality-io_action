@@ -24,8 +24,6 @@ Test any website for accessibility, performance, SEO, cross-browser compatibilit
 | `score-threshold` | No | `0` | Minimum score (0-100) |
 | `max-high` | No | — | Max high-severity findings allowed |
 | `max-medium` | No | — | Max medium-severity findings allowed |
-| `timeout` | No | `300` | Max seconds to wait for tests |
-| `kuality-url` | No | `https://kuality.io` | API base URL |
 
 ## Outputs
 
