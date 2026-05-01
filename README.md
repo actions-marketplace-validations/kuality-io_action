@@ -105,5 +105,5 @@ jobs:
 ## Links
 
 - [kuality.io](https://kuality.io)
-- [Documentation](https://kuality.io/documentation/ci-api)
-- [SDK & Dev Tools](https://kuality.io/documentation/sdk)
+- [CI/CD Quality Gates](https://kuality.io/ci-cd-quality-gates)
+- [Documentation](https://kuality.io/documentation/sdk) (requires login)
